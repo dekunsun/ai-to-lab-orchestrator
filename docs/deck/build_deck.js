@@ -228,7 +228,7 @@ function lightSlide() {
            "Literature-inspired in qualitative behaviour only"],
       isnt: ["A physically accurate CdTe simulator", "Any claim about real device efficiency"] },
     { x: 7.0, head: "Hydride superconductors", tag: "PUBLISHED DATA", c: SIGNAL,
-      is: ["22 candidates transcribed verbatim from Sanna et al., Communications Physics (2026)",
+      is: ["25 candidates transcribed verbatim from Sanna et al., Communications Physics 9, 94 (2026)",
            "Triage, decision policy and validation planning built on top of published values",
            "Provenance enforced as a file boundary, with a test to hold it"],
       isnt: ["Any simulation of DFPT, electron-phonon coupling or Tc",
@@ -459,13 +459,13 @@ function lightSlide() {
   });
 
   card(s, { x: L, y: 5.4, w: W, h: 1.5, fill: INK, border: INK });
-  s.addText("Only 1 of 22 candidates has a beyond-Allen–Dynes Tc.", {
+  s.addText("Only 1 of 25 candidates has a beyond-Allen–Dynes Tc.", {
     x: L + 0.4, y: 5.62, w: W - 0.8, h: 0.38, isTextBox: true, margin: 0,
     fontFace: H, fontSize: 17, bold: true, color: WHITE, valign: "middle" });
-  s.addText("For that one, refinement moved 23.5 K → 17 K, which the authors call “an uncommon deviation”. Every other ranking rests on a number the paper's own authors caution against over-reading — so confidence is weighted separately from Tc, rather than folded invisibly into it.",
+  s.addText("For that one, the authors' best estimate is 17 K against a tabulated 23.5 K, and every careful estimate they report lands on a different number. Every other ranking rests on a number the paper's own authors caution against over-reading — so confidence is weighted separately from Tc, rather than folded invisibly into it.",
     { x: L + 0.4, y: 6.05, w: W - 0.8, h: 0.7, isTextBox: true, margin: 0,
       fontFace: B, fontSize: 12, color: "C3D0DA", valign: "top", lineSpacing: 16 });
-  s.addNotes("Source: Sanna, Cerqueira, Cubuk, Errea and Fang, Communications Physics 2026. I transcribed from the preprint; the refined Tc is reported four different ways in the paper and SOURCE.md records that ambiguity rather than hiding it.");
+  s.addNotes("Source: Sanna, Cerqueira, Cubuk, Errea and Fang, Communications Physics 2026. Transcribed from the version of record, Commun. Phys. 9, 94; the first two arXiv versions list 22 hydrides, not 25. The paper reports five further Tc estimates for this compound and SOURCE.md lists them.");
 }
 
 // ================================================================ 10. FINDING
@@ -475,7 +475,7 @@ function lightSlide() {
   title(s, "The finding a Tc-ordered list cannot show");
 
   card(s, { x: L, y: 2.05, w: 6.0, h: 2.5, fill: "FDEEE6", border: "F0C4AE" });
-  s.addText("10 of 22", { x: L + 0.35, y: 2.3, w: 2.4, h: 0.62, isTextBox: true, margin: 0,
+  s.addText("11 of 25", { x: L + 0.35, y: 2.3, w: 2.4, h: 0.62, isTextBox: true, margin: 0,
     fontFace: H, fontSize: 40, bold: true, color: SIGNAL, valign: "middle" });
   s.addText("candidates contain technetium", { x: L + 0.35, y: 2.92, w: 5.3, h: 0.3, isTextBox: true, margin: 0,
     fontFace: B, fontSize: 13, bold: true, color: INK, valign: "middle" });
@@ -505,7 +505,7 @@ function lightSlide() {
       fontFace: M, fontSize: 11, bold: swing, color: swing ? SIGNAL : MUTED,
       align: "center", valign: "middle" }));
   });
-  s.addText("EuCdH6Ru moves 2 → 9 between policies — the warning label on every other row.",
+  s.addText("EuCdH6Ru moves 2 → 11 between policies — the warning label on every other row.",
     { x: 7.3, y: 4.2, w: 5.1, h: 0.3, isTextBox: true, margin: 0,
       fontFace: B, fontSize: 10.5, color: MUTED, italic: true, valign: "middle" });
 
@@ -589,7 +589,7 @@ function lightSlide() {
   s.addText("Evidence about one compound calibrates the method", {
     x: L + 0.32, y: 5.11, w: 5.4, h: 0.32, isTextBox: true, margin: 0,
     fontFace: H, fontSize: 15, bold: true, color: STEEL, valign: "middle" });
-  s.addText(`21 of 22 candidates rest on Allen–Dynes alone. ${calText} A calibration lowers confidence and never rewrites a prediction — a "corrected" Tc would invent a number nobody computed.`,
+  s.addText(`24 of 25 candidates rest on Allen–Dynes alone. ${calText} A calibration lowers confidence and never rewrites a prediction — a "corrected" Tc would invent a number nobody computed.`,
     { x: L + 0.32, y: 5.47, w: 5.4, h: 0.82, isTextBox: true, margin: 0,
       fontFace: B, fontSize: 10.5, color: INK, valign: "top", lineSpacing: 14.5 });
 
@@ -681,7 +681,7 @@ function lightSlide() {
     ["One RNG served lab and optimizer", "BO draws ~512 candidates per iteration, random search draws 5 \u2014 so the two methods faced different measurement noise. The per-seed comparison was meaningless.", "Separate streams, and common random numbers across methods."],
     ["BO got trapped in failure regions", "Failed experiments yield no objective, so a naive surrogate never learns to avoid them and keeps re-proposing into the dead zone, burning budget.", "A feasibility penalty and an escape hatch \u2014 a real constrained-BO problem."],
     ["Rounding moved the median by 0.006", "Rounding each weighted term to six decimals \u2014 a 1e-4 perturbation \u2014 changed which point the GP held as incumbent, changed the argmax of Expected Improvement, and redirected the whole search.", "Closed loops are chaotically sensitive to their own numerics. Round for display, never before a decision."],
-    ["Fabricated data labelled as published", "An earlier version shipped a 25-row hydride dataset whose header said the values came straight from the paper. Three compounds in it appear nowhere in that paper. Invented numbers, presented as measurements.", "A fabricated row is indistinguishable from a transcribed one once they share a file. Provenance has to be a boundary, not a comment."],
+    ["My own audit was wrong", "In September I checked a 25-row hydride file against the first preprint, which lists 22, and recorded three rows as fabricated. The published paper has all 25. The repository carried that false finding for three months.", "Name the version of the source you checked. A count mismatch is a question before it is a finding."],
   ];
   let y = 2.36;
   defects.forEach(([h2, what, taught], i) => {
@@ -695,7 +695,7 @@ function lightSlide() {
       fontFace: B, fontSize: 9, color: "6FA8CE", valign: "top", lineSpacing: 12, italic: true });
     y += 0.81;
   });
-  s.addNotes("This is the slide that separates me from a candidate who only shows what worked. The pattern across all six is the same: the failure mode that matters is the silent one, where the system looks right and is not. If time is short, tell 01 and 06 and let the slide carry the rest \u2014 06 is the one that connects back to the honesty principle the whole project rests on.");
+  s.addNotes("This is the slide that separates me from a candidate who only shows what worked. The pattern across all six is the same: the failure mode that matters is the silent one, where the system looks right and is not. If time is short, tell 01 and 06 and let the slide carry the rest \u2014 06 is a correction of this deck's own earlier claim, so say it plainly and in order: what I saw, what I concluded, why it was wrong, how I found out.");
 }
 
 // ================================================================ 14. NOT BUILT

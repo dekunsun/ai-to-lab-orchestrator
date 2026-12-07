@@ -185,7 +185,7 @@ Three rules carry it:
   transition seen" refutes nothing if the rig never reached the predicted Tc.
   That case is `inconclusive`: excluded from calibration, and its hypothesis
   stays open, because an experiment was spent without answering the question.
-- **Evidence about one compound calibrates the method.** 21 of 22 candidates
+- **Evidence about one compound calibrates the method.** 24 of 25 candidates
   rest on Allen-Dynes alone, so catching it running high on the one compound
   measured is information about the other twenty.
 - **A calibration lowers confidence and never rewrites a prediction.** Producing
@@ -270,25 +270,44 @@ sensitive to their own numerics.** Differences below ~0.01 in these curves are
 not real, and a champion condition needs replication before it is believed.
 Round for display, never before a decision.
 
-### 5.6 An earlier version shipped fabricated data labelled as published
+### 5.6 A correction that was itself wrong: three published rows removed as "fabricated"
 
-The predecessor of this repository carried a 25-row hydride dataset whose header
-read "taken directly from the published paper". Three of those compounds —
-YbCeTcH6, LiTiH6Ru and Ta3VH8 — appear nowhere in that paper. Their λ, ω_log and
-Tc values were invented and presented as published measurements.
+In September 2026 this section said that an earlier 25-row hydride dataset
+contained three invented compounds — YbCeTcH6, LiTiH6Ru and Ta3VH8 — and that
+their λ, ω_log and Tc values had been fabricated and labelled as published. That
+was false. All three are in Tables 1 and 2 of the published paper, with exactly
+the values the earlier file carried.
 
-Two things made it findable. The first was counting: the paper's Tables 1 and 2
-hold 18 and 4 rows, and the file had 20 and 5. The second was refusing to trust a
-summarizer — two passes of an HTML-summarizing tool over the same URL returned
-three different row counts, so the tables were fetched and parsed directly
-instead.
+What happened: the paper has three arXiv versions and a version of record. The
+first two arXiv versions list 22 hydrides (18 + 4). The version of record
+(*Communications Physics* 9, 94, published 27 February 2026) and arXiv v3 list
+25 (20 + 5), and add a column of ALIGNN-predicted Tc. The earlier file had been
+transcribed from the 25-row version. The audit compared it against the arXiv v1
+HTML, found three rows and one column with no counterpart, and concluded they
+were invented. The three rows were deleted, the finding was written into this
+document, the README and the deck, and the dataset stayed three candidates short
+for three months.
 
-This is the strongest argument for §4.4. A fabricated row is indistinguishable
-from a transcribed one once they share a file, and the header comment asserting
-provenance is exactly the kind of claim nobody re-checks. Keeping published
-values in their own file, computing everything else, and testing that no score
-column can appear in the published dataset is what makes this class of error
-visible instead of permanent.
+It was found on 2026-12-06, when the transcription was finally checked against
+the version of record — a check the old known-gaps list had named and left open.
+All 25 rows of the earlier file match the published tables field by field.
+
+What it taught:
+
+- **A source has versions, and a citation must pin one.** "The paper" was a
+  journal reference in the README and an arXiv v1 URL in the audit.
+  `datasets/hydrides/SOURCE.md` now names the version, the date it was read, and
+  how the versions differ.
+- **A mismatch between a file and a source is a question before it is a
+  finding.** Row counts of 25 against 22 had two explanations. Only one was
+  checked, and it was the more dramatic one.
+- **An audit finding is a claim like any other.** This one was published without
+  a second look, in the section of the project meant to show that claims get
+  checked. The correction stays in the record for that reason; the original
+  wording is in the git history (commit `3fb6410`).
+
+§4.4 stands on its own argument. It no longer rests on this episode, which
+was not an example of it.
 
 ---
 
@@ -337,6 +356,3 @@ Honest current state, in rough priority order:
    states in the state-machine story are not yet real.
 3. **No CdTe experiment trace view.** The dashboard summarises experiments but
    cannot yet walk a single run step by step.
-4. **The hydride transcription came from the preprint HTML**, not the published
-   PDF, and the refined-Tc figure for LiZrH6Ru is reported four different ways in
-   the paper. See `datasets/hydrides/SOURCE.md` before quoting it.

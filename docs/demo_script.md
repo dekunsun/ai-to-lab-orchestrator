@@ -63,7 +63,7 @@ these three are the ones worth landing:
 > failure region, which costs the optimizer reachable search space. Governance
 > isn't free, and I'd rather the system show its price than hide it.
 >
-> I can go deeper wherever is useful — the benchmark, the triage, or the five
+> I can go deeper wherever is useful — the benchmark, the triage, or the six
 > defects I found in my own build.
 
 > 中文：结尾那句**把选择权交给对方**，比你自己决定讲哪部分好。
@@ -148,7 +148,7 @@ interruptions; a walkthrough that gets interrupted is going well.
 > efficiency.
 >
 > Hydrides are the published-data side. I simulate nothing — no DFPT, no
-> electron-phonon coupling, no Tc. I transcribed twenty-two candidates verbatim
+> electron-phonon coupling, no Tc. I transcribed twenty-five candidates verbatim
 > from the published tables and built triage on top.
 >
 > The reason this matters more than any individual feature: knowing which of those
@@ -271,9 +271,10 @@ interruptions; a walkthrough that gets interrupted is going well.
 > column family as a published lambda, nothing downstream can tell them apart, and
 > in six months nobody remembers which was which.
 >
-> And the banner at the bottom is the honest headline: only one of twenty-two
-> candidates has been refined beyond Allen-Dynes, and for that one, refinement
-> moved 23.5 kelvin to 17. The authors call that an uncommon deviation.
+> And the banner at the bottom is the honest headline: only one of twenty-five
+> candidates has been refined beyond Allen-Dynes, and for that one the authors'
+> best estimate is 17 kelvin against a tabulated 23.5. The careful answers all
+> landed below the simple one.
 
 > 中文：「provenance 是文件边界，不是约定」这句是**数据治理的核心论点**。
 > 后面那句解释"为什么"——因为这个失效是静默的。这个理由比规则本身更有说服力。
@@ -285,14 +286,14 @@ interruptions; a walkthrough that gets interrupted is going well.
 > This is my favourite output, because it's the one a ranking sorted by predicted
 > Tc structurally cannot produce.
 >
-> Ten of the twenty-two candidates contain technetium. It has no stable isotope —
+> Eleven of the twenty-five candidates contain technetium. It has no stable isotope —
 > it's radioactive, and you'd need a licensed facility. That constraint is visible
 > from the formula alone and completely invisible in any Tc-ordered list. It's also
 > why feasibility combines as a minimum, not a mean: one disqualifying element
 > isn't offset by three convenient ones.
 >
 > On the right, ranks move with the policy. EuCdH6Ru is second under high-Tc and
-> ninth under lab-feasible. That swing is the warning label on every other row.
+> eleventh under lab-feasible. That swing is the warning label on every other row.
 >
 > Which is why the consensus shortlist is the useful output, not rank one. These
 > three sit in the top five under every policy I considered — so they're what a lab
@@ -344,7 +345,7 @@ interruptions; a walkthrough that gets interrupted is going well.
 > Counting it as agreement would quietly reward under-powered experiments.
 >
 > The second: evidence about one compound is evidence about the method.
-> Twenty-one of twenty-two candidates rest on Allen-Dynes alone, so catching it
+> Twenty-four of twenty-five candidates rest on Allen-Dynes alone, so catching it
 > running high on the one compound we measured bears on all of them. But — and this
 > is the line I'd defend — a calibration lowers confidence and never rewrites a
 > prediction. Producing a corrected Tc would invent a number nobody computed.
@@ -404,28 +405,33 @@ interruptions; a walkthrough that gets interrupted is going well.
 > a different path. Closed-loop systems are chaotically sensitive to their own
 > numerics. Round for display, never before a decision.
 >
-> But the sixth is the one that matters most, and it's the most recent. An earlier
-> version of this project shipped a hydride dataset of twenty-five rows, with a
-> header saying the values came straight from the published paper. Three of those
-> compounds appear nowhere in that paper — not in the tables, not in the body. The
-> numbers were invented and labelled as measurements.
+> The sixth is the one I'd least like to tell, so I tell it. In September I
+> audited my own hydride dataset. It had twenty-five rows and the paper I opened
+> had twenty-two, so I concluded three rows were fabricated, deleted them, and
+> wrote that finding into the README and into this deck.
 >
-> I found it because the row counts didn't match, and I only trusted that because
-> I stopped asking a summarising tool to count and parsed the paper's tables
-> myself. Two passes of the same tool over the same page had given me three
-> different answers.
+> It was wrong. The paper has three preprint versions and a published one. I had
+> checked against the first preprint. The published version has twenty-five rows,
+> and the three I deleted are in it, with the same numbers. For three months this
+> project carried a false accusation and a dataset three candidates short — in the
+> section meant to show that I check claims.
 >
-> That one is why the provenance boundary in this project is a file boundary and
-> not a comment. Once a fabricated row shares a file with a transcribed one,
-> nothing downstream can tell them apart — and a header asserting provenance is
-> exactly the claim nobody re-checks.
+> I found it in December by doing the check my own known-gaps list had named and
+> left open: compare the file with the version of record. The lesson I took is
+> narrow. Name the version of the source you checked against. And when a count
+> doesn't match, ask what else could explain it before picking the dramatic
+> answer. An audit finding is a claim like any other.
 
-> 中文：**这是你和其他候选人的最大差距。**
+> 中文：**这是你和其他候选人的差别所在。**
 > 讲法：不要六个都讲，讲第 1 个和第 6 个，中间四个让幻灯片自己说。
-> 第 6 个要留到最后，因为它直接连回第 4 张的「科学诚实」原则——**整个项目的论点
-> 在这里闭合**：不是「我相信要诚实」，而是「我抓到过自己不诚实，然后建了防线」。
-> "I'd rather spend time here than on anything that worked" 这句开场很重要——
-> 它把"承认错误"重构成"这才是值得看的部分"。
+> 第 6 个留到最后。它原来的版本是「我发现早期数据里有编造的行」，这个说法是错的：
+> 那三行在论文正式版里都有，当时核对的是 arXiv 第一版（22 行），正式版是 25 行。
+> 现在讲的是「我的审计本身出了错，后来自己查出来并改正」。
+> 不要淡化，也不要过度自责，按时间顺序讲事实：当时看到什么、下了什么结论、
+> 错在哪、怎么发现的、现在怎么防。
+> 如果对方问「怎么会查错」，如实回答：早期文件和正式版逐行一致，但没有写明抄自
+> 哪个版本；9 月的审计是和 AI 编程助手一起做的，结论是你签发的，所以责任在你。
+> "I'd rather spend time here than on anything that worked" 这句开场仍然适用。
 > 如果对方追问某一个，说明你成功了。
 
 ---
@@ -512,7 +518,7 @@ three of the things worth remembering.
 > Not to prove I can engineer — my delivery record already covers execution. The
 > gap this closes is domain credibility. I wanted to be able to say I understand
 > where lab automation actually breaks, and the only way I know to earn that is to
-> have broken it myself. Which I did, five times, and documented.
+> have broken it myself. Which I did, six times, and documented.
 
 > 中文：这是最可能被问的问题之一。**答案的核心是「这个 portfolio 补的是领域可信度，
 > 不是执行力」**——执行力你的履历已经证明了。不要显得像在申请工程师岗位。

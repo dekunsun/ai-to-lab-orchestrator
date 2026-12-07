@@ -102,8 +102,8 @@ def render() -> None:
     if n_refined < len(candidates) and not apply_evidence:
         st.warning(
             f"**Only {n_refined} of {len(candidates)} candidates has a beyond-Allen–Dynes "
-            f"Tc.** For that one, refinement moved 23.5 K → 17 K, which the authors call "
-            f"\"an uncommon deviation\". Every other ranking below rests on a number the "
+            f"Tc.** For that one, the authors' best estimate is 17 K against a tabulated "
+            f"23.5 K. Every other ranking below rests on a number the "
             f"paper's own authors caution against over-reading.")
 
     # ---------------- policy controls ----------------

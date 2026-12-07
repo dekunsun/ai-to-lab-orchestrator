@@ -27,8 +27,9 @@ https://www.nature.com/articles/s42005-026-02552-4
 
 Tables 1 and 2 report the electron-phonon coupling constant λ, the logarithmic
 average phonon frequency ω_log, and the Allen-Dynes Tc for every candidate whose
-Allen-Dynes Tc exceeds 4.2 K — **18 vacancy-ordered double perovskites and 4
-fluorite-like hydrides, 22 in total.** `datasets/hydrides/gnome_hydride_candidates.csv`
+Allen-Dynes Tc exceeds 4.2 K — **20 vacancy-ordered double perovskites and 5
+fluorite-like hydrides, 25 in total** in the version of record (the first two
+arXiv versions list 18 and 4). `datasets/hydrides/gnome_hydride_candidates.csv`
 is a verbatim transcription of exactly those rows and nothing else.
 
 The paper publishes **no** score, confidence, feasibility or ranking. Everything
@@ -38,19 +39,21 @@ and kept in separate files — see
 and [architecture.md §4.4](architecture.md) for why it is enforced as a file
 boundary rather than a convention.
 
-> **Correction, recorded deliberately.** An earlier version of this project
-> shipped a hydride dataset of 25 rows whose header claimed the values were
-> "taken directly from the published paper". Three of those compounds —
-> YbCeTcH6, LiTiH6Ru and Ta3VH8 — do not appear anywhere in the paper: not in
-> Tables 1 or 2, not in the body text. Their λ, ω_log and Tc values were
-> fabricated and presented as published data. The file also carried a
-> `tc_predicted` column with no stated source.
+> **Correction, and a correction of that correction.** In September 2026 this
+> note said that an earlier 25-row version of the dataset contained three
+> compounds — YbCeTcH6, LiTiH6Ru and Ta3VH8 — that "do not appear anywhere in the
+> paper", and that their values and a `tc_predicted` column had been fabricated.
+> **That was wrong.** The audit read the first arXiv version, which lists 22
+> hydrides. The version of record lists 25, including those three, and prints
+> the ALIGNN-predicted Tc as its last column. The earlier file matched it row
+> for row.
 >
-> This was found by fetching the paper's HTML and parsing the tables directly,
-> after two passes of a summarizing tool returned three different row counts for
-> the same page. The lesson generalizes past this project: **do not let a
-> summarizer count things you intend to publish as fact.** It is also the single
-> best argument for the provenance discipline the current version enforces.
+> Found on 2026-12-06 by checking the transcription against the journal's own
+> table pages. The dataset is back to 25 rows. The lesson is narrower and more
+> useful than the one recorded before: **name the version of the source you
+> checked against, and treat a count mismatch as a question about versions
+> before treating it as a finding.** Full account in
+> [architecture.md §5.6](architecture.md).
 
 ### Product translation
 

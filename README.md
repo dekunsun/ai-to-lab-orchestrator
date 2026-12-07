@@ -21,7 +21,7 @@ transparent surrogate that is honest about being one.**
 - **CdTe thin-film process optimization** — a closed loop against a deliberately
   hard noisy surrogate. Bayesian optimization reaches a median best of **0.818**
   against random search's **0.724** over 30 seeds, winning on 20 of them.
-- **Hydride superconductor triage** — 22 candidates transcribed verbatim from a
+- **Hydride superconductor triage** — 25 candidates transcribed verbatim from a
   published paper, with **no simulated physics at all**. Ranking, sensitivity
   analysis, and a validation plan that enters the same executor.
 
@@ -39,7 +39,9 @@ The parts worth reading first: [what the triage surfaced that a Tc-ordered list
 cannot](#what-the-triage-actually-surfaces), [how to read the benchmark
 honestly](#benchmark-results), and the six real defects in
 [docs/architecture.md §5](docs/architecture.md) — five of which were silent, in
-the sense that the system looked correct while being wrong.
+the sense that the system looked correct while being wrong. The sixth is a
+correction of this repository's own audit: from September to December 2026 it
+said three hydride rows had been fabricated. They are in the published paper.
 
 **Portfolio materials:** [deck](docs/deck/ai_to_lab_orchestrator.pdf) ·
 [architecture](docs/architecture.md) · [demo script](docs/demo_script.md) ·
@@ -171,7 +173,7 @@ auditable way.
 
 ## Hydride candidate triage: published data, explicit judgment
 
-The second use case ranks 22 ambient-pressure hydride superconductor candidates
+The second use case ranks 25 ambient-pressure hydride superconductor candidates
 and turns the winner into an executable validation plan.
 
 ```bash
@@ -182,8 +184,9 @@ and turns the winner into an executable validation plan.
 **No physics is simulated here.** `datasets/hydrides/gnome_hydride_candidates.csv`
 is a verbatim transcription of Tables 1 and 2 of [Sanna et al., *Communications
 Physics* (2026)](https://www.nature.com/articles/s42005-026-02552-4) — λ, ω_log
-and Allen–Dynes Tc for 18 vacancy-ordered double perovskites and 4 fluorite-like
-hydrides. Provenance is enforced as a *file* boundary, and a test fails if it
+and Allen–Dynes Tc for 20 vacancy-ordered double perovskites and 5 fluorite-like
+hydrides, as printed in the version of record (the first two arXiv versions
+list 18 and 4). Provenance is enforced as a *file* boundary, and a test fails if it
 erodes:
 
 | Tier | Where it lives | Example |
@@ -200,25 +203,28 @@ is presented as though it had. Full detail in [datasets/hydrides/SOURCE.md](data
 | Candidate | Balanced | High-Tc | Lab-feasible | Verdict |
 |---|---:|---:|---:|---|
 | LiZrH₆Ru | 1 | 1 | 1 | stable — leads under every policy |
-| Ta₆MoH₁₆ | 2 | 3 | 2 | stable |
-| TaNb₃H₈ | 3 | 4 | 3 | stable |
-| EuCdH₆Ru | 6 | **2** | **9** | policy-driven |
-| EuLuTcH₆ | 13 | **5** | 14 | policy-driven |
+| Ta₆MoH₁₆ | 2 | 4 | 2 | stable |
+| TaNb₃H₈ | 3 | 5 | 3 | stable |
+| LiTiH₆Ru | 4 | 3 | 7 | moderate |
+| EuCdH₆Ru | 8 | **2** | **11** | policy-driven |
+| EuLuTcH₆ | 16 | **6** | 17 | policy-driven |
 
 Three findings the ranking exists to produce:
 
-1. **Ten of the 22 candidates contain technetium**, which has no stable isotope.
+1. **Eleven of the 25 candidates contain technetium**, which has no stable isotope.
    That is a hard constraint on the whole cohort, visible from the formula alone
    and invisible in any Tc-ordered list. Feasibility is combined as a *minimum*,
    not a mean — one disqualifying element is not offset by three convenient ones.
 2. **Only one candidate has been refined beyond Allen–Dynes.** For LiZrH₆Ru the
-   careful treatment moved 23.5 K → 17 K, which the authors call "an uncommon
-   deviation". The other 21 rankings rest on a number the paper's own authors
-   caution against over-reading, so confidence is weighted separately from Tc.
+   authors' best estimate is 17 K against a tabulated Allen–Dynes 23.5 K, and
+   they call one intermediate result (14.2 K from isotropic Eliashberg theory,
+   roughly half of what the Allen–Dynes approach gives) "an uncommon deviation". The other 24 rankings rest
+   on a number the paper's own authors caution against over-reading, so
+   confidence is weighted separately from Tc.
 3. **The consensus shortlist is the useful output**, not rank 1. LiZrH₆Ru,
    Ta₆MoH₁₆ and TaNb₃H₈ sit in the top five under *every* policy — they are what
    you validate regardless of whose priorities win the argument. EuCdH₆Ru moving
-   2 → 9 is the honest warning label on the rest.
+   2 → 11 is the honest warning label on the rest.
 
 ### The loop closes: evidence changes the ranking that proposed the experiment
 
@@ -240,7 +246,7 @@ it was testing — that is `inconclusive`, it is excluded from calibration, and 
 leaves its hypothesis open. Counting it as agreement would quietly reward
 under-powered runs.
 
-**Evidence about one compound is evidence about the method.** 21 of 22
+**Evidence about one compound is evidence about the method.** 24 of 25
 candidates rest on Allen–Dynes alone, so a measurement that catches the method
 running high bears on all of them:
 
@@ -259,7 +265,7 @@ hypothesis moves from `proposed` to `supported` / `contradicted`:
 |---|--:|--:|--:|--:|---|--:|
 | LiZrH₆Ru | 1 | 1 | — | 9.4 | measured | 0.95 |
 | TaNb₃H₈ | 2 | 3 | +1 | 6.2 | measured | 0.95 |
-| EuCdH₆Ru | 3 | 6 | **+3** | 13.6 | Allen–Dynes | 0.26 |
+| EuCdH₆Ru | 3 | 8 | **+5** | 13.6 | Allen–Dynes | 0.26 |
 | Ta₆MoH₁₆ | 4 | 2 | **−2** | 7.3 | Allen–Dynes | 0.64 |
 
 Note the second-order effect: measuring the leader low moved candidates **nobody
@@ -371,7 +377,7 @@ The code is MIT licensed — see [LICENSE](LICENSE).
 `datasets/hydrides/gnome_hydride_candidates.csv` is a transcription of Tables 1
 and 2 of Sanna, Cerqueira, Cubuk, Errea & Fang, *Search for thermodynamically
 stable ambient-pressure superconducting hydrides in the GNoME database*,
-**Communications Physics (2026)** —
+**Communications Physics 9, 94 (2026)**, version of record —
 [paper](https://www.nature.com/articles/s42005-026-02552-4). Those values belong
 to the authors and are reproduced here as factual data with attribution; see
 [datasets/hydrides/SOURCE.md](datasets/hydrides/SOURCE.md) for exactly what was

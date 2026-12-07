@@ -42,8 +42,21 @@ def rules():
 # --- the published dataset must stay a faithful transcription ---------------
 
 def test_dataset_matches_the_published_tables(candidates):
-    assert len(candidates) == 22, "paper publishes 18 perovskites + 4 fluorite-like"
+    # The version of record (Commun. Phys. 9, 94) prints 20 + 5. The first two
+    # arXiv versions printed 18 + 4; checking against those is how three real
+    # rows were once removed as "fabricated" (docs/architecture.md, 5.6).
+    assert len(candidates) == 25, "paper publishes 20 perovskites + 5 fluorite-like"
+    assert sum(c.source_table == "table_1" for c in candidates) == 20
+    assert sum(c.source_table == "table_2" for c in candidates) == 5
     by_formula = {c.formula: c for c in candidates}
+
+    # the three rows the version of record has and arXiv v1 does not
+    for formula, mat_id, row in (("YbCeTcH6", "1e099eabf5", (0.90, 150.52, 8.6)),
+                                 ("LiTiH6Ru", "8bf27d9be2", (1.12, 123.38, 9.8)),
+                                 ("Ta3VH8", "d8e8825efe", (0.64, 178.58, 4.9))):
+        c = by_formula[formula]
+        assert c.mat_id == mat_id
+        assert (c.lambda_ep, c.omega_log_k, c.tc_allen_dynes_k) == row
 
     # spot-check the headline candidate against Table 1 verbatim
     liz = by_formula["LiZrH6Ru"]
@@ -68,7 +81,7 @@ def test_missing_refined_tc_is_none_not_zero(candidates):
     """An empty cell means 'not reported'. Coercing it to 0.0 would invent the
     measurement 'this compound does not superconduct'."""
     unrefined = [c for c in candidates if not c.has_refined_tc]
-    assert len(unrefined) == 21
+    assert len(unrefined) == 24
     assert all(c.tc_refined_k is None for c in unrefined)
     assert all(c.tc_refined_method is None for c in unrefined)
 
@@ -116,10 +129,10 @@ def test_feasibility_takes_the_minimum_not_the_mean(rules):
 
 
 def test_technetium_candidates_are_flagged_infeasible(candidates):
-    """Ten of the 22 contain technetium, which has no stable isotope. This is
+    """Eleven of the 25 contain technetium, which has no stable isotope. This is
     the single biggest practical constraint on the cohort."""
     tc_bearing = [c for c in candidates if "Tc" in parse_formula(c.formula)]
-    assert len(tc_bearing) == 10
+    assert len(tc_bearing) == 11
     assert all(c.metrics["synthesis_feasibility"] == 0.05 for c in tc_bearing)
 
 
@@ -127,7 +140,7 @@ def test_feasibility_records_why_not_just_a_number(rules):
     f = synthesis_feasibility("EuCdH6Ru", rules)
     assert f["limiting_element"] == "Cd"
     assert "toxic" in f["reason"]
-    assert f["rule_set_id"] == "element_feasibility_v1"
+    assert f["rule_set_id"] == "element_feasibility_v2"
 
 
 # --- derived confidence -----------------------------------------------------

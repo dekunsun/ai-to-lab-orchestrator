@@ -15,7 +15,7 @@ was testing, and calling that a refutation would be wrong. That case is
 `inconclusive`, and it is the single most important branch here.
 
 **Evidence about one compound is evidence about the method.** If Allen-Dynes
-overestimates on the compound we measured, that bears on the other twenty-one
+overestimates on the compound we measured, that bears on the other twenty-four
 candidates that rest on Allen-Dynes alone. So evidence updates a method-level
 calibration as well as the candidate it came from.
 

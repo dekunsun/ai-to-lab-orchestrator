@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-16T21:46:54+00:00",
+  "generated_at": "2026-12-07T00:29:02+00:00",
   "evidence_file": "datasets/hydrides/evidence_example.csv",
   "policy": {
     "policy_id": "hydride_balanced_validation",
@@ -86,8 +86,8 @@
     },
     {
       "rank": 3,
-      "was": 6,
-      "move": 3,
+      "was": 8,
+      "move": 5,
       "formula": "EuCdH6Ru",
       "score": 0.6237,
       "score_delta": 0.0777,
@@ -110,6 +110,17 @@
       "rank": 5,
       "was": 4,
       "move": -1,
+      "formula": "LiTiH6Ru",
+      "score": 0.6184,
+      "score_delta": 0.0432,
+      "tc_k": 9.8,
+      "tc_source": "allen_dynes",
+      "confidence": 0.4728
+    },
+    {
+      "rank": 6,
+      "was": 5,
+      "move": -1,
       "formula": "Ta3NbH8",
       "score": 0.5579,
       "score_delta": 0.0051,
@@ -118,8 +129,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 6,
-      "was": 5,
+      "rank": 7,
+      "was": 6,
       "move": -1,
       "formula": "Ta6NbH16",
       "score": 0.5579,
@@ -129,8 +140,19 @@
       "confidence": 0.6448
     },
     {
-      "rank": 7,
+      "rank": 8,
       "was": 7,
+      "move": -1,
+      "formula": "Ta3VH8",
+      "score": 0.5551,
+      "score_delta": 0.0045,
+      "tc_k": 4.9,
+      "tc_source": "allen_dynes",
+      "confidence": 0.6448
+    },
+    {
+      "rank": 9,
+      "was": 9,
       "move": 0,
       "formula": "LiCeMnH6",
       "score": 0.5518,
@@ -140,8 +162,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 8,
-      "was": 8,
+      "rank": 10,
+      "was": 10,
       "move": 0,
       "formula": "SmEuReH6",
       "score": 0.5218,
@@ -151,8 +173,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 9,
-      "was": 10,
+      "rank": 11,
+      "was": 12,
       "move": 1,
       "formula": "EuYReH6",
       "score": 0.5112,
@@ -162,8 +184,8 @@
       "confidence": 0.4728
     },
     {
-      "rank": 10,
-      "was": 9,
+      "rank": 12,
+      "was": 11,
       "move": -1,
       "formula": "Ce2HRh6",
       "score": 0.5008,
@@ -173,8 +195,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 11,
-      "was": 11,
+      "rank": 13,
+      "was": 13,
       "move": 0,
       "formula": "EuCdFeH6",
       "score": 0.4493,
@@ -184,9 +206,9 @@
       "confidence": 0.6448
     },
     {
-      "rank": 12,
-      "was": 13,
-      "move": 1,
+      "rank": 14,
+      "was": 16,
+      "move": 2,
       "formula": "EuLuTcH6",
       "score": 0.4323,
       "score_delta": 0.0451,
@@ -195,8 +217,19 @@
       "confidence": 0.4728
     },
     {
-      "rank": 13,
+      "rank": 15,
       "was": 14,
+      "move": -1,
+      "formula": "YbCeTcH6",
+      "score": 0.42,
+      "score_delta": 0.0278,
+      "tc_k": 8.6,
+      "tc_source": "allen_dynes",
+      "confidence": 0.6448
+    },
+    {
+      "rank": 16,
+      "was": 17,
       "move": 1,
       "formula": "YbGdTcH6",
       "score": 0.4175,
@@ -206,8 +239,8 @@
       "confidence": 0.4728
     },
     {
-      "rank": 14,
-      "was": 12,
+      "rank": 17,
+      "was": 15,
       "move": -2,
       "formula": "EuTmTcH6",
       "score": 0.4143,
@@ -217,8 +250,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 15,
-      "was": 15,
+      "rank": 18,
+      "was": 18,
       "move": 0,
       "formula": "EuErTcH6",
       "score": 0.3916,
@@ -228,8 +261,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 16,
-      "was": 16,
+      "rank": 19,
+      "was": 19,
       "move": 0,
       "formula": "EuDyReH6",
       "score": 0.3823,
@@ -239,8 +272,8 @@
       "confidence": 0.2579
     },
     {
-      "rank": 17,
-      "was": 17,
+      "rank": 20,
+      "was": 20,
       "move": 0,
       "formula": "EuHoTcH6",
       "score": 0.3718,
@@ -250,8 +283,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 18,
-      "was": 18,
+      "rank": 21,
+      "was": 21,
       "move": 0,
       "formula": "EuDyTcH6",
       "score": 0.3604,
@@ -261,8 +294,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 19,
-      "was": 19,
+      "rank": 22,
+      "was": 22,
       "move": 0,
       "formula": "TbEuTcH6",
       "score": 0.3548,
@@ -272,8 +305,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 20,
-      "was": 20,
+      "rank": 23,
+      "was": 23,
       "move": 0,
       "formula": "EuYTcH6",
       "score": 0.335,
@@ -283,8 +316,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 21,
-      "was": 21,
+      "rank": 24,
+      "was": 24,
       "move": 0,
       "formula": "SmEuTcH6",
       "score": 0.3264,
@@ -294,8 +327,8 @@
       "confidence": 0.6448
     },
     {
-      "rank": 22,
-      "was": 22,
+      "rank": 25,
+      "was": 25,
       "move": 0,
       "formula": "NdEuTcH6",
       "score": 0.3208,

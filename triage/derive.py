@@ -150,7 +150,7 @@ def best_available_tc(tc_allen_dynes: float, tc_refined: float | None,
                       tc_measured: float | None = None) -> dict[str, Any]:
     """Prefer a refined Tc where one exists, and say which was used.
 
-    Only one of the 22 candidates has been refined, so most of this ranking
+    Only one of the 25 candidates has been refined, so most of this ranking
     rests on a number the paper's own authors caution against over-reading.
     Recording `method` keeps that visible instead of flattening both kinds of
     estimate into one indistinguishable column.

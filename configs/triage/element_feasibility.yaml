@@ -11,7 +11,7 @@
 #
 # Scale: 1.0 = routine in an ordinary inorganic lab. 0.0 = not attemptable.
 
-rule_set_id: element_feasibility_v1
+rule_set_id: element_feasibility_v2
 combine: min
 
 defaults:
@@ -50,8 +50,10 @@ elements:
 
   # --- refractory but standard ---
   Zr: {score: 0.85, reason: "established hydride chemistry; arc-melting routine"}
+  Ti: {score: 0.85, reason: "established hydride chemistry; arc-melting routine"}
   Ta: {score: 0.85, reason: "refractory, but arc-melting and hydriding are established"}
   Nb: {score: 0.85, reason: "refractory, but arc-melting and hydriding are established"}
+  V:  {score: 0.85, reason: "refractory, but arc-melting and hydriding are established"}
   Mo: {score: 0.85, reason: "refractory, but arc-melting and hydriding are established"}
 
   # --- unproblematic ---

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-16T21:39:23+00:00",
+  "generated_at": "2026-12-07T00:29:02+00:00",
   "dataset": "datasets/hydrides/gnome_hydride_candidates.csv",
   "policy": {
     "policy_id": "hydride_balanced_validation",
@@ -11,7 +11,7 @@
       "information_value": 0.1
     }
   },
-  "n_candidates": 22,
+  "n_candidates": 25,
   "n_with_refined_tc": 1,
   "ranking": [
     {
@@ -46,14 +46,14 @@
           "score": 0.7,
           "limiting_element": "Ru",
           "reason": "platinum-group metal; cost constrains batch size",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
@@ -90,14 +90,14 @@
           "score": 0.85,
           "limiting_element": "Ta",
           "reason": "refractory, but arc-melting and hydriding are established",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
@@ -134,20 +134,64 @@
           "score": 0.85,
           "limiting_element": "Ta",
           "reason": "refractory, but arc-melting and hydriding are established",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
       "rank": 4,
+      "candidate_id": "HYD-024",
+      "formula": "LiTiH6Ru",
+      "score": 0.5752,
+      "contributions": {
+        "tc_score": 0.2018,
+        "synthesis_feasibility": 0.21,
+        "tc_confidence": 0.1375,
+        "information_value": 0.0259
+      },
+      "metrics": {
+        "tc_score": 0.5765,
+        "tc_confidence": 0.55,
+        "synthesis_feasibility": 0.7,
+        "information_value": 0.2594
+      },
+      "derivation": {
+        "tc": {
+          "value_k": 9.8,
+          "method": "allen_dynes",
+          "allen_dynes_k": 9.8,
+          "delta_vs_allen_dynes": null
+        },
+        "confidence": {
+          "score": 0.55,
+          "rationale": "1.0 \u2264 \u03bb < 1.5 \u2014 moderate coupling, outside the best-validated range; Allen-Dynes only, not independently refined"
+        },
+        "feasibility": {
+          "score": 0.7,
+          "limiting_element": "Ru",
+          "reason": "platinum-group metal; cost constrains batch size",
+          "rule_set_id": "element_feasibility_v2"
+        },
+        "tc_normalized_against_k": 17.0,
+        "calibration": null,
+        "provenance": {
+          "tc_score": "derived from published Tc",
+          "tc_confidence": "derived from published \u03bb + refinement status",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
+          "information_value": "derived from tc_score and tc_confidence"
+        }
+      }
+    },
+    {
+      "rank": 5,
       "candidate_id": "HYD-019",
       "formula": "Ta3NbH8",
       "score": 0.5528,
@@ -178,20 +222,20 @@
           "score": 0.85,
           "limiting_element": "Ta",
           "reason": "refractory, but arc-melting and hydriding are established",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 5,
+      "rank": 6,
       "candidate_id": "HYD-021",
       "formula": "Ta6NbH16",
       "score": 0.5528,
@@ -222,20 +266,64 @@
           "score": 0.85,
           "limiting_element": "Ta",
           "reason": "refractory, but arc-melting and hydriding are established",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 6,
+      "rank": 7,
+      "candidate_id": "HYD-025",
+      "formula": "Ta3VH8",
+      "score": 0.5506,
+      "contributions": {
+        "tc_score": 0.1009,
+        "synthesis_feasibility": 0.255,
+        "tc_confidence": 0.1875,
+        "information_value": 0.0072
+      },
+      "metrics": {
+        "tc_score": 0.2882,
+        "tc_confidence": 0.75,
+        "synthesis_feasibility": 0.85,
+        "information_value": 0.0721
+      },
+      "derivation": {
+        "tc": {
+          "value_k": 4.9,
+          "method": "allen_dynes",
+          "allen_dynes_k": 4.9,
+          "delta_vs_allen_dynes": null
+        },
+        "confidence": {
+          "score": 0.75,
+          "rationale": "\u03bb < 1.0 \u2014 the regime Allen-Dynes was calibrated on; Allen-Dynes only, not independently refined"
+        },
+        "feasibility": {
+          "score": 0.85,
+          "limiting_element": "Ta",
+          "reason": "refractory, but arc-melting and hydriding are established",
+          "rule_set_id": "element_feasibility_v2"
+        },
+        "tc_normalized_against_k": 17.0,
+        "calibration": null,
+        "provenance": {
+          "tc_score": "derived from published Tc",
+          "tc_confidence": "derived from published \u03bb + refinement status",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
+          "information_value": "derived from tc_score and tc_confidence"
+        }
+      }
+    },
+    {
+      "rank": 8,
       "candidate_id": "HYD-017",
       "formula": "EuCdH6Ru",
       "score": 0.546,
@@ -266,20 +354,20 @@
           "score": 0.45,
           "limiting_element": "Cd",
           "reason": "toxic and volatile at synthesis temperatures; containment required",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 7,
+      "rank": 9,
       "candidate_id": "HYD-011",
       "formula": "LiCeMnH6",
       "score": 0.5347,
@@ -310,20 +398,20 @@
           "score": 0.65,
           "limiting_element": "Ce",
           "reason": "rare earth, pyrophoric when finely divided; glovebox handling",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 8,
+      "rank": 10,
       "candidate_id": "HYD-010",
       "formula": "SmEuReH6",
       "score": 0.5047,
@@ -354,20 +442,20 @@
           "score": 0.55,
           "limiting_element": "Re",
           "reason": "melts at 3186 C and is among the most expensive stable metals",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 9,
+      "rank": 11,
       "candidate_id": "HYD-003",
       "formula": "Ce2HRh6",
       "score": 0.495,
@@ -398,20 +486,20 @@
           "score": 0.65,
           "limiting_element": "Ce",
           "reason": "rare earth, pyrophoric when finely divided; glovebox handling",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 10,
+      "rank": 12,
       "candidate_id": "HYD-013",
       "formula": "EuYReH6",
       "score": 0.4814,
@@ -442,20 +530,20 @@
           "score": 0.55,
           "limiting_element": "Re",
           "reason": "melts at 3186 C and is among the most expensive stable metals",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 11,
+      "rank": 13,
       "candidate_id": "HYD-005",
       "formula": "EuCdFeH6",
       "score": 0.4416,
@@ -486,20 +574,64 @@
           "score": 0.45,
           "limiting_element": "Cd",
           "reason": "toxic and volatile at synthesis temperatures; containment required",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 12,
+      "rank": 14,
+      "candidate_id": "HYD-023",
+      "formula": "YbCeTcH6",
+      "score": 0.3922,
+      "contributions": {
+        "tc_score": 0.1771,
+        "synthesis_feasibility": 0.015,
+        "tc_confidence": 0.1875,
+        "information_value": 0.0127
+      },
+      "metrics": {
+        "tc_score": 0.5059,
+        "tc_confidence": 0.75,
+        "synthesis_feasibility": 0.05,
+        "information_value": 0.1265
+      },
+      "derivation": {
+        "tc": {
+          "value_k": 8.6,
+          "method": "allen_dynes",
+          "allen_dynes_k": 8.6,
+          "delta_vs_allen_dynes": null
+        },
+        "confidence": {
+          "score": 0.75,
+          "rationale": "\u03bb < 1.0 \u2014 the regime Allen-Dynes was calibrated on; Allen-Dynes only, not independently refined"
+        },
+        "feasibility": {
+          "score": 0.05,
+          "limiting_element": "Tc",
+          "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
+          "rule_set_id": "element_feasibility_v2"
+        },
+        "tc_normalized_against_k": 17.0,
+        "calibration": null,
+        "provenance": {
+          "tc_score": "derived from published Tc",
+          "tc_confidence": "derived from published \u03bb + refinement status",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
+          "information_value": "derived from tc_score and tc_confidence"
+        }
+      }
+    },
+    {
+      "rank": 15,
       "candidate_id": "HYD-014",
       "formula": "EuTmTcH6",
       "score": 0.3878,
@@ -530,20 +662,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 13,
+      "rank": 16,
       "candidate_id": "HYD-016",
       "formula": "EuLuTcH6",
       "score": 0.3872,
@@ -574,20 +706,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 14,
+      "rank": 17,
       "candidate_id": "HYD-015",
       "formula": "YbGdTcH6",
       "score": 0.3756,
@@ -618,20 +750,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 15,
+      "rank": 18,
       "candidate_id": "HYD-012",
       "formula": "EuErTcH6",
       "score": 0.3702,
@@ -662,20 +794,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 16,
+      "rank": 19,
       "candidate_id": "HYD-001",
       "formula": "EuDyReH6",
       "score": 0.361,
@@ -706,20 +838,20 @@
           "score": 0.55,
           "limiting_element": "Re",
           "reason": "melts at 3186 C and is among the most expensive stable metals",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 17,
+      "rank": 20,
       "candidate_id": "HYD-009",
       "formula": "EuHoTcH6",
       "score": 0.3547,
@@ -750,20 +882,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 18,
+      "rank": 21,
       "candidate_id": "HYD-008",
       "formula": "EuDyTcH6",
       "score": 0.3459,
@@ -794,20 +926,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 19,
+      "rank": 22,
       "candidate_id": "HYD-007",
       "formula": "TbEuTcH6",
       "score": 0.3415,
@@ -838,20 +970,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 20,
+      "rank": 23,
       "candidate_id": "HYD-006",
       "formula": "EuYTcH6",
       "score": 0.326,
@@ -882,20 +1014,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 21,
+      "rank": 24,
       "candidate_id": "HYD-004",
       "formula": "SmEuTcH6",
       "score": 0.3194,
@@ -926,20 +1058,20 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
     },
     {
-      "rank": 22,
+      "rank": 25,
       "candidate_id": "HYD-002",
       "formula": "NdEuTcH6",
       "score": 0.315,
@@ -970,14 +1102,14 @@
           "score": 0.05,
           "limiting_element": "Tc",
           "reason": "technetium has no stable isotope; radioactive, requires a licensed facility",
-          "rule_set_id": "element_feasibility_v1"
+          "rule_set_id": "element_feasibility_v2"
         },
         "tc_normalized_against_k": 17.0,
         "calibration": null,
         "provenance": {
           "tc_score": "derived from published Tc",
           "tc_confidence": "derived from published \u03bb + refinement status",
-          "synthesis_feasibility": "analyst rule set element_feasibility_v1",
+          "synthesis_feasibility": "analyst rule set element_feasibility_v2",
           "information_value": "derived from tc_score and tc_confidence"
         }
       }
@@ -1001,23 +1133,23 @@
       "formula": "Ta6MoH16",
       "ranks": {
         "hydride_balanced_validation": 2,
-        "hydride_high_tc_seeking": 3,
+        "hydride_high_tc_seeking": 4,
         "hydride_lab_feasible_first": 2
       },
       "best_rank": 2,
-      "rank_spread": 1,
+      "rank_spread": 2,
       "stability": "stable"
     },
     {
       "candidate_id": "HYD-017",
       "formula": "EuCdH6Ru",
       "ranks": {
-        "hydride_balanced_validation": 6,
+        "hydride_balanced_validation": 8,
         "hydride_high_tc_seeking": 2,
-        "hydride_lab_feasible_first": 9
+        "hydride_lab_feasible_first": 11
       },
       "best_rank": 2,
-      "rank_spread": 7,
+      "rank_spread": 9,
       "stability": "policy-driven"
     },
     {
@@ -1025,196 +1157,196 @@
       "formula": "TaNb3H8",
       "ranks": {
         "hydride_balanced_validation": 3,
-        "hydride_high_tc_seeking": 4,
+        "hydride_high_tc_seeking": 5,
         "hydride_lab_feasible_first": 3
       },
       "best_rank": 3,
-      "rank_spread": 1,
+      "rank_spread": 2,
       "stability": "stable"
+    },
+    {
+      "candidate_id": "HYD-024",
+      "formula": "LiTiH6Ru",
+      "ranks": {
+        "hydride_balanced_validation": 4,
+        "hydride_high_tc_seeking": 3,
+        "hydride_lab_feasible_first": 7
+      },
+      "best_rank": 3,
+      "rank_spread": 4,
+      "stability": "moderate"
     },
     {
       "candidate_id": "HYD-019",
       "formula": "Ta3NbH8",
       "ranks": {
-        "hydride_balanced_validation": 4,
-        "hydride_high_tc_seeking": 11,
+        "hydride_balanced_validation": 5,
+        "hydride_high_tc_seeking": 13,
         "hydride_lab_feasible_first": 4
       },
       "best_rank": 4,
-      "rank_spread": 7,
+      "rank_spread": 9,
       "stability": "policy-driven"
     },
     {
       "candidate_id": "HYD-021",
       "formula": "Ta6NbH16",
       "ranks": {
-        "hydride_balanced_validation": 5,
-        "hydride_high_tc_seeking": 12,
+        "hydride_balanced_validation": 6,
+        "hydride_high_tc_seeking": 14,
         "hydride_lab_feasible_first": 5
-      },
-      "best_rank": 5,
-      "rank_spread": 7,
-      "stability": "policy-driven"
-    },
-    {
-      "candidate_id": "HYD-016",
-      "formula": "EuLuTcH6",
-      "ranks": {
-        "hydride_balanced_validation": 13,
-        "hydride_high_tc_seeking": 5,
-        "hydride_lab_feasible_first": 14
       },
       "best_rank": 5,
       "rank_spread": 9,
       "stability": "policy-driven"
     },
     {
-      "candidate_id": "HYD-011",
-      "formula": "LiCeMnH6",
+      "candidate_id": "HYD-025",
+      "formula": "Ta3VH8",
       "ranks": {
         "hydride_balanced_validation": 7,
-        "hydride_high_tc_seeking": 6,
+        "hydride_high_tc_seeking": 15,
         "hydride_lab_feasible_first": 6
       },
       "best_rank": 6,
-      "rank_spread": 1,
+      "rank_spread": 9,
+      "stability": "policy-driven"
+    },
+    {
+      "candidate_id": "HYD-016",
+      "formula": "EuLuTcH6",
+      "ranks": {
+        "hydride_balanced_validation": 16,
+        "hydride_high_tc_seeking": 6,
+        "hydride_lab_feasible_first": 17
+      },
+      "best_rank": 6,
+      "rank_spread": 11,
+      "stability": "policy-driven"
+    },
+    {
+      "candidate_id": "HYD-011",
+      "formula": "LiCeMnH6",
+      "ranks": {
+        "hydride_balanced_validation": 9,
+        "hydride_high_tc_seeking": 7,
+        "hydride_lab_feasible_first": 8
+      },
+      "best_rank": 7,
+      "rank_spread": 2,
       "stability": "stable"
     },
     {
       "candidate_id": "HYD-013",
       "formula": "EuYReH6",
       "ranks": {
-        "hydride_balanced_validation": 10,
-        "hydride_high_tc_seeking": 7,
-        "hydride_lab_feasible_first": 10
+        "hydride_balanced_validation": 12,
+        "hydride_high_tc_seeking": 8,
+        "hydride_lab_feasible_first": 12
       },
-      "best_rank": 7,
-      "rank_spread": 3,
+      "best_rank": 8,
+      "rank_spread": 4,
       "stability": "moderate"
     },
     {
       "candidate_id": "HYD-003",
       "formula": "Ce2HRh6",
       "ranks": {
-        "hydride_balanced_validation": 9,
-        "hydride_high_tc_seeking": 14,
-        "hydride_lab_feasible_first": 7
+        "hydride_balanced_validation": 11,
+        "hydride_high_tc_seeking": 17,
+        "hydride_lab_feasible_first": 9
       },
-      "best_rank": 7,
-      "rank_spread": 7,
+      "best_rank": 9,
+      "rank_spread": 8,
+      "stability": "policy-driven"
+    },
+    {
+      "candidate_id": "HYD-015",
+      "formula": "YbGdTcH6",
+      "ranks": {
+        "hydride_balanced_validation": 17,
+        "hydride_high_tc_seeking": 9,
+        "hydride_lab_feasible_first": 19
+      },
+      "best_rank": 9,
+      "rank_spread": 10,
       "stability": "policy-driven"
     },
     {
       "candidate_id": "HYD-010",
       "formula": "SmEuReH6",
       "ranks": {
-        "hydride_balanced_validation": 8,
-        "hydride_high_tc_seeking": 9,
-        "hydride_lab_feasible_first": 8
+        "hydride_balanced_validation": 10,
+        "hydride_high_tc_seeking": 10,
+        "hydride_lab_feasible_first": 10
       },
-      "best_rank": 8,
-      "rank_spread": 1,
+      "best_rank": 10,
+      "rank_spread": 0,
       "stability": "stable"
     },
     {
-      "candidate_id": "HYD-015",
-      "formula": "YbGdTcH6",
+      "candidate_id": "HYD-023",
+      "formula": "YbCeTcH6",
       "ranks": {
         "hydride_balanced_validation": 14,
-        "hydride_high_tc_seeking": 8,
-        "hydride_lab_feasible_first": 16
-      },
-      "best_rank": 8,
-      "rank_spread": 8,
-      "stability": "policy-driven"
-    },
-    {
-      "candidate_id": "HYD-014",
-      "formula": "EuTmTcH6",
-      "ranks": {
-        "hydride_balanced_validation": 12,
-        "hydride_high_tc_seeking": 10,
-        "hydride_lab_feasible_first": 13
-      },
-      "best_rank": 10,
-      "rank_spread": 3,
-      "stability": "moderate"
-    },
-    {
-      "candidate_id": "HYD-005",
-      "formula": "EuCdFeH6",
-      "ranks": {
-        "hydride_balanced_validation": 11,
-        "hydride_high_tc_seeking": 15,
-        "hydride_lab_feasible_first": 11
+        "hydride_high_tc_seeking": 11,
+        "hydride_lab_feasible_first": 15
       },
       "best_rank": 11,
       "rank_spread": 4,
       "stability": "moderate"
     },
     {
+      "candidate_id": "HYD-014",
+      "formula": "EuTmTcH6",
+      "ranks": {
+        "hydride_balanced_validation": 15,
+        "hydride_high_tc_seeking": 12,
+        "hydride_lab_feasible_first": 16
+      },
+      "best_rank": 12,
+      "rank_spread": 4,
+      "stability": "moderate"
+    },
+    {
+      "candidate_id": "HYD-005",
+      "formula": "EuCdFeH6",
+      "ranks": {
+        "hydride_balanced_validation": 13,
+        "hydride_high_tc_seeking": 18,
+        "hydride_lab_feasible_first": 13
+      },
+      "best_rank": 13,
+      "rank_spread": 5,
+      "stability": "moderate"
+    },
+    {
       "candidate_id": "HYD-001",
       "formula": "EuDyReH6",
       "ranks": {
-        "hydride_balanced_validation": 16,
-        "hydride_high_tc_seeking": 20,
-        "hydride_lab_feasible_first": 12
+        "hydride_balanced_validation": 19,
+        "hydride_high_tc_seeking": 23,
+        "hydride_lab_feasible_first": 14
       },
-      "best_rank": 12,
-      "rank_spread": 8,
+      "best_rank": 14,
+      "rank_spread": 9,
       "stability": "policy-driven"
     },
     {
       "candidate_id": "HYD-012",
       "formula": "EuErTcH6",
       "ranks": {
-        "hydride_balanced_validation": 15,
-        "hydride_high_tc_seeking": 13,
-        "hydride_lab_feasible_first": 15
+        "hydride_balanced_validation": 18,
+        "hydride_high_tc_seeking": 16,
+        "hydride_lab_feasible_first": 18
       },
-      "best_rank": 13,
+      "best_rank": 16,
       "rank_spread": 2,
       "stability": "stable"
     },
     {
       "candidate_id": "HYD-009",
       "formula": "EuHoTcH6",
-      "ranks": {
-        "hydride_balanced_validation": 17,
-        "hydride_high_tc_seeking": 16,
-        "hydride_lab_feasible_first": 17
-      },
-      "best_rank": 16,
-      "rank_spread": 1,
-      "stability": "stable"
-    },
-    {
-      "candidate_id": "HYD-008",
-      "formula": "EuDyTcH6",
-      "ranks": {
-        "hydride_balanced_validation": 18,
-        "hydride_high_tc_seeking": 17,
-        "hydride_lab_feasible_first": 18
-      },
-      "best_rank": 17,
-      "rank_spread": 1,
-      "stability": "stable"
-    },
-    {
-      "candidate_id": "HYD-007",
-      "formula": "TbEuTcH6",
-      "ranks": {
-        "hydride_balanced_validation": 19,
-        "hydride_high_tc_seeking": 18,
-        "hydride_lab_feasible_first": 19
-      },
-      "best_rank": 18,
-      "rank_spread": 1,
-      "stability": "stable"
-    },
-    {
-      "candidate_id": "HYD-006",
-      "formula": "EuYTcH6",
       "ranks": {
         "hydride_balanced_validation": 20,
         "hydride_high_tc_seeking": 19,
@@ -1225,14 +1357,50 @@
       "stability": "stable"
     },
     {
+      "candidate_id": "HYD-008",
+      "formula": "EuDyTcH6",
+      "ranks": {
+        "hydride_balanced_validation": 21,
+        "hydride_high_tc_seeking": 20,
+        "hydride_lab_feasible_first": 21
+      },
+      "best_rank": 20,
+      "rank_spread": 1,
+      "stability": "stable"
+    },
+    {
+      "candidate_id": "HYD-007",
+      "formula": "TbEuTcH6",
+      "ranks": {
+        "hydride_balanced_validation": 22,
+        "hydride_high_tc_seeking": 21,
+        "hydride_lab_feasible_first": 22
+      },
+      "best_rank": 21,
+      "rank_spread": 1,
+      "stability": "stable"
+    },
+    {
+      "candidate_id": "HYD-006",
+      "formula": "EuYTcH6",
+      "ranks": {
+        "hydride_balanced_validation": 23,
+        "hydride_high_tc_seeking": 22,
+        "hydride_lab_feasible_first": 23
+      },
+      "best_rank": 22,
+      "rank_spread": 1,
+      "stability": "stable"
+    },
+    {
       "candidate_id": "HYD-004",
       "formula": "SmEuTcH6",
       "ranks": {
-        "hydride_balanced_validation": 21,
-        "hydride_high_tc_seeking": 21,
-        "hydride_lab_feasible_first": 21
+        "hydride_balanced_validation": 24,
+        "hydride_high_tc_seeking": 24,
+        "hydride_lab_feasible_first": 24
       },
-      "best_rank": 21,
+      "best_rank": 24,
       "rank_spread": 0,
       "stability": "stable"
     },
@@ -1240,11 +1408,11 @@
       "candidate_id": "HYD-002",
       "formula": "NdEuTcH6",
       "ranks": {
-        "hydride_balanced_validation": 22,
-        "hydride_high_tc_seeking": 22,
-        "hydride_lab_feasible_first": 22
+        "hydride_balanced_validation": 25,
+        "hydride_high_tc_seeking": 25,
+        "hydride_lab_feasible_first": 25
       },
-      "best_rank": 22,
+      "best_rank": 25,
       "rank_spread": 0,
       "stability": "stable"
     }

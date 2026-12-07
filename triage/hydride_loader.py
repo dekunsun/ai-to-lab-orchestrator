@@ -28,7 +28,7 @@ class DatasetError(ValueError):
 def _opt_float(raw: str | None) -> float | None:
     """Empty means *not reported*, which is different from zero.
 
-    Ten of the 22 columns this touches are genuinely empty because the paper
+    Twenty-four of the 25 refined-Tc cells are genuinely empty because the paper
     never published a refined Tc for those compounds. Coercing that to 0.0 would
     invent a measurement of "this compound does not superconduct".
     """
