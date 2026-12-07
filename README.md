@@ -78,8 +78,7 @@ weight sliders, ranking sensitivity, per-candidate provenance).
 
 The dashboard renders state and recomputes cheap derivations. It never writes,
 never executes an experiment, and owns no workflow logic — `orchestrator/`,
-`policy/` and `triage/` all run headless without importing Streamlit, and a
-check in CI-able form asserts it.
+`policy/` and `triage/` all run headless without importing Streamlit.
 
 ### Rebuild the deck
 
@@ -164,8 +163,8 @@ policy influences the parameters the objective leaves room to argue about.
 
 Every experiment records which policy scored it (`experiments.policy_id`), and
 the per-term contributions are kept in the step metadata, so any score can be
-decomposed into *why*. The same `WeightedPolicy` mechanism is what Phase 3's
-hydride triage will use, so both halves of the system make trade-offs the same
+decomposed into *why*. The same `WeightedPolicy` mechanism is what the hydride
+triage uses, so both halves of the system make trade-offs the same
 auditable way.
 
 ---
@@ -315,7 +314,7 @@ makes the optimizer comparison credible.
 
 ---
 
-## Notable engineering details (interview material)
+## Notable engineering details
 
 **BO getting trapped in failure regions.** Failed experiments yield no objective
 value, so a naive GP never learns to avoid them and keeps re-proposing into the
@@ -394,7 +393,6 @@ transcribed and what was not.
       benchmark, triage and evidence artifacts so it cannot drift from the code)
 - [x] **Evidence loop** — measurements settle hypotheses, calibrate the method,
       and re-rank the cohort
-- [ ] **Phase 5c** — demo video
 
 Known gaps are listed honestly in [docs/architecture.md §8](docs/architecture.md):
 four of the eight planned tables, no per-experiment trace view, and execution is

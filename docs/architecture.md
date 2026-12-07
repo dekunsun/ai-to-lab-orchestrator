@@ -337,6 +337,6 @@ Honest current state, in rough priority order:
    states in the state-machine story are not yet real.
 3. **No CdTe experiment trace view.** The dashboard summarises experiments but
    cannot yet walk a single run step by step.
-5. **The hydride transcription came from the preprint HTML**, not the published
+4. **The hydride transcription came from the preprint HTML**, not the published
    PDF, and the refined-Tc figure for LiZrH6Ru is reported four different ways in
    the paper. See `datasets/hydrides/SOURCE.md` before quoting it.
